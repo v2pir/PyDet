@@ -361,17 +361,14 @@ def LinRegLossFunc(x_values:list, y_values:list, showGraph:bool):
 from build.filters import *
 
 class Filters:
-    def __init__(self, img_name:str):
-        self.img_name = img_name
 
-    
-    def saturate(self, satLevel:float, imgout:bool):
+    def saturate(img_name:str, satLevel:float, imgout:bool):
         """
         imgout:bool --> choose to save saturated image
         """
         
 
-        img = cv2.imread(self.img_name)
+        img = cv2.imread(img_name)
         imout = saturate(img, satLevel)
 
         if imgout:

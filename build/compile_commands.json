@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/Users/vanshchhabra/Downloads/PyDet/build",
+  "command": "/usr/local/bin/g++-13 -Dfilters_EXPORTS -isystem /opt/homebrew/Cellar/opencv/4.8.1/include/opencv4 -isystem /Users/vanshchhabra/opt/anaconda3/include/python3.9 -isystem /Users/vanshchhabra/Downloads/PyDet/pybind11/include -g -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -fPIC -fvisibility=hidden -o CMakeFiles/filters.dir/filters.cpp.o -c /Users/vanshchhabra/Downloads/PyDet/filters.cpp",
+  "file": "/Users/vanshchhabra/Downloads/PyDet/filters.cpp",
+  "output": "CMakeFiles/filters.dir/filters.cpp.o"
+}
+]

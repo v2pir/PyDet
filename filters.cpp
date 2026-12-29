@@ -66,6 +66,33 @@ py::array_t<uint8_t> saturate(py::array_t<uint8_t>& img, float saturation){
     return imgout;
 }
 
+py::array_t<uint8_t> brightness(py::array_t<uint8_t>& img, float bright_fact){
+
+    unsigned int ro = img.shape(0);
+    unsigned int co = img.shape(1);
+
+    cv::Mat mat(img.shape(0), img.shape(1), CV_MAKETYPE(CV_8U, img.shape(2)),
+                const_cast<uint8_t*>(img.data()), img.strides(0));
+
+    cv::Mat image = mat.clone();
+
+    mat.convertTo(image, -1, 1, bright_fact);
+
+    py::array_t<uint8_t> imgout(
+                                py::buffer_info(
+                                    image.data,
+                                    sizeof(uint8_t),
+                                    py::format_descriptor<uint8_t>::format(),
+                                    3,
+                                    std::vector<size_t> {ro, co, 3},
+                                    std::vector<size_t> {co * sizeof(uint8_t) * 3, sizeof(uint8_t) * 3, sizeof(uint8_t)}
+                                )
+    );
+
+    return imgout;
+
+}
+
 
 
 PYBIND11_MODULE(filters, handle) {

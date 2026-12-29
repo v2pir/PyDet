@@ -1,6 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/filters.dir/filters.cpp.o"
-  "filters.cpython-38-x86_64-linux-gnu.so"
+  "CMakeFiles/filters.dir/filters.cpp.o.d"
+  "filters.cpython-310-darwin.so"
   "filters.pdb"
 )
 
